@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wiggle: Body Rhythm Game</title>
+<meta name="description" content="Eight rhythm games you play with your fingers, face, shoulders and feet.">
+<meta name="theme-color" content="#1b1530">
+<meta property="og:title" content="Wiggle: Body Rhythm Game">
+<meta property="og:description" content="Eight rhythm games you play with your fingers, face, shoulders and feet.">
+<meta property="og:image" content="https://kroltomasz.github.io/share.png">
+<meta property="og:url" content="https://kroltomasz.github.io/">
+<link rel="canonical" href="https://kroltomasz.github.io/">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<style>
+  @font-face { font-family: Poppins; font-weight: 600; font-display: swap; src: url(poppins-semibold.ttf) format("truetype"); }
+  @font-face { font-family: Poppins; font-weight: 800; font-display: swap; src: url(poppins-extrabold.ttf) format("truetype"); }
+  :root { --ink: #1b1530; --sun: #ffc21a; --sky: #52b9ff; --mint: #4fe0a0; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--ink); color: var(--ink); font: 600 17px/1.5 Poppins, system-ui, sans-serif; }
+  .in { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+  h1, h2, p, dl, dd { margin: 0; }
+  p, dd { text-wrap: pretty; }
+  h2 { font-size: clamp(1.75rem, 5vw, 2.5rem); font-weight: 800; line-height: 1.15; text-wrap: balance; }
+  a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+  a:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+
+  .hero { color: #fff; padding: 56px 0 72px; }
+  .hero .in { display: grid; gap: 48px; }
+  h1 { font-size: clamp(4.5rem, 20vw, 7.5rem); font-weight: 800; line-height: 1; letter-spacing: -.01em; }
+  h1 span { display: inline-block; transform: translateY(var(--y)) rotate(var(--r)); }
+  .hero p { max-width: 26em; margin: 20px 0 28px; font-size: 1.2rem; }
+  .button { display: inline-block; padding: 14px 26px; border-radius: 16px; background: var(--mint); color: var(--ink); font-weight: 800; font-size: 1.1rem; text-decoration: none; }
+  .button:hover { background: #7beebb; }
+  .phones { display: flex; gap: 14px; justify-content: center; }
+  .phones img { display: block; width: 100%; height: auto; min-width: 0; border-radius: 8% / 3.8%; }
+  .phones a, .phones div { flex: 1; max-width: 220px; }
+
+  .wave { display: block; width: 100%; height: 28px; margin-bottom: -1px; }
+  .games { background: var(--sun); padding: 40px 0 64px; }
+  dl { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 28px 32px; margin-top: 32px; }
+  dt { font-weight: 800; font-size: 1.25rem; line-height: 1.3; }
+  .to-sky, .to-ink { position: relative; margin-top: -1px; }
+  .to-sky { background: var(--sun); }
+  .camera { background: var(--sky); padding: 40px 0 64px; }
+  .camera p { max-width: 36em; margin-top: 14px; font-size: 1.1rem; }
+  .to-ink { background: var(--sky); }
+  footer { color: #fff; padding: 32px 0 48px; }
+  footer .in { display: flex; flex-wrap: wrap; gap: 12px 28px; }
+  footer span { color: #cfcadf; }
+
+  @media (min-width: 860px) {
+    .hero { padding: 72px 0 88px; }
+    .hero .in { grid-template-columns: 1fr 1.15fr; align-items: center; }
+    h1 { font-size: 6.75rem; }
+  }
+  @media (max-width: 520px) { .phones div:last-child { display: none; } }
+  @media (prefers-reduced-motion: no-preference) {
+    h1 span { animation: wiggle .5s ease-in-out calc(var(--i) * 90ms) 3 alternate; }
+    @keyframes wiggle { to { transform: translateY(calc(var(--y) * -1)) rotate(calc(var(--r) * -1)); } }
+  }
+</style>
+</head>
+<body>
+<header class="hero"><div class="in">
+  <div>
+    <h1 aria-label="Wiggle"><span aria-hidden="true" style="--i:0;--y:-3px;--r:-5deg">W</span><span aria-hidden="true" style="--i:1;--y:2px;--r:4deg">i</span><span aria-hidden="true" style="--i:2;--y:4px;--r:-4deg">g</span><span aria-hidden="true" style="--i:3;--y:-2px;--r:5deg">g</span><span aria-hidden="true" style="--i:4;--y:-4px;--r:-3deg">l</span><span aria-hidden="true" style="--i:5;--y:2px;--r:4deg">e</span></h1>
+    <p>Rhythm games for the parts of you that never get picked first. Prop up your phone and move on the beat.</p>
+    <a class="button" href="https://apps.apple.com/app/id6852873738">Get it on the App Store</a>
+  </div>
+  <div class="phones">
+    <div><img src="games.webp" width="560" height="1179" alt="The Wiggle home screen with a list of games"></div>
+    <div><img src="play.webp" width="560" height="1179" alt="A level of Thumb Taps, with notes falling towards a smiling hand"></div>
+    <div><img src="skins.webp" width="560" height="1179" alt="The skins screen, showing looks for one of the characters"></div>
+  </div>
+</div></header>
+<main>
+<svg class="wave" viewBox="0 0 1200 28" preserveAspectRatio="none" aria-hidden="true"><path fill="#ffc21a" d="M0 14Q50 0 100 14T200 14T300 14T400 14T500 14T600 14T700 14T800 14T900 14T1000 14T1100 14T1200 14V28H0Z"/></svg>
+<section class="games"><div class="in">
+  <h2>Eight games, 240 levels</h2>
+  <dl>
+    <div><dt>Thumb Taps</dt><dd>Every finger has to meet the thumb.</dd></div>
+    <div><dt>Finger Split</dt><dd>Open one gap, keep the others shut.</dd></div>
+    <div><dt>Shrug It</dt><dd>Your shoulders are a drum kit.</dd></div>
+    <div><dt>Puff Up</dt><dd>One cheek at a time.</dd></div>
+    <div><dt>Wink Wink</dt><dd>Left eye, right eye, never both.</dd></div>
+    <div><dt>Toe Curl</dt><dd>Rhythm for your feet.</dd></div>
+    <div><dt>Toe Lift</dt><dd>More rhythm for your feet.</dd></div>
+    <div><dt>Steamy Buns</dt><dd>We will let you find out.</dd></div>
+  </dl>
+</div></section>
+<svg class="wave to-sky" viewBox="0 0 1200 28" preserveAspectRatio="none" aria-hidden="true"><path fill="#52b9ff" d="M0 14Q50 0 100 14T200 14T300 14T400 14T500 14T600 14T700 14T800 14T900 14T1000 14T1100 14T1200 14V28H0Z"/></svg>
+<section class="camera"><div class="in">
+  <h2>Your camera stays private</h2>
+  <p>Camera pictures are worked on inside your phone. They are never recorded, saved or sent anywhere. You can also play every game without the camera.</p>
+</div></section>
+<svg class="wave to-ink" viewBox="0 0 1200 28" preserveAspectRatio="none" aria-hidden="true"><path fill="#1b1530" d="M0 14Q50 0 100 14T200 14T300 14T400 14T500 14T600 14T700 14T800 14T900 14T1000 14T1100 14T1200 14V28H0Z"/></svg>
+</main>
+<footer><div class="in">
+  <a href="/wiggle-privacy/">Privacy policy</a>
+  <a href="mailto:whataking.development@gmail.com">Contact</a>
+  <span>© 2026 Tomasz Król</span>
+</div></footer>
+</body>
+</html>
